@@ -1,0 +1,51 @@
+<div *ngIf="loading" class="d-flex justify-content-center mt-5">
+    <app-progress-bar></app-progress-bar>
+</div>
+
+<!-- 
+  Ajuste: La clase 'justify-center' se corrige a 'justify-content-start' 
+  (o se podría omitir) para mantener el formulario a la izquierda.
+-->
+<div *ngIf="!loading" class="d-flex mt-5 ms-4 justify-content-start">
+    
+    <!-- Se aumenta el 'max-width' a 40rem para hacerlo más grande y visible. -->
+    <div class="card text-white bg-secondary mb-3" style="max-width: 40rem; width: 100%;">
+        <div class="card-header text-center">Add Product</div>
+        <div class="card-body">
+            <form [formGroup]="form" (ngSubmit)="addProduct()">
+                
+                <!-- Inputs y Validación -->
+                <input formControlName="name" type="text" class="form-control" placeholder="Name">
+                <span *ngIf="form.get('name')?.hasError('required') && (form.get('name')?.touched || form.get('name')?.dirty)" class="text-danger small">
+                    El campo nombre es <strong>requerido</strong>.
+                </span>
+
+                <input formControlName="description" type="text" class="form-control mt-2" placeholder="Description">
+                <span *ngIf="form.get('description')?.hasError('required') && (form.get('description')?.touched || form.get('description')?.dirty)" class="text-danger small">
+                    El campo descripción es <strong>requerido</strong>.
+                </span>
+
+                <input formControlName="price" type="number" class="form-control mt-2" placeholder="Price">
+                <span *ngIf="form.get('price')?.hasError('required') && (form.get('price')?.touched || form.get('price')?.dirty)" class="text-danger small">
+                    El campo precio es <strong>requerido</strong>.
+                </span>
+
+                <input formControlName="stock" type="number" class="form-control mt-2" placeholder="Stock">
+                <span *ngIf="form.get('stock')?.hasError('required') && (form.get('stock')?.touched || form.get('stock')?.dirty)" class="text-danger small">
+                    El campo stock es <strong>requerido</strong>.
+                </span>
+                
+                <!-- Botones -->
+                <div class="row mt-4 text-center">
+                    <!-- Usamos col-6 para que ocupen la mitad del ancho del card -->
+                    <div class="col-6"> 
+                        <button routerLink="/" type="button" class="btn btn-secondary w-100">Back</button>
+                    </div>
+                    <div class="col-6">
+                        <button type="submit" class="btn btn-primary w-100" [disabled]="form.invalid">Accept</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,6 @@
+POST http://localhost:3000/api/chat
+Content-Type: application/json
+
+{
+    "message": "Por favor, crea un nuevo producto en el inventario. Se llamará \"Monitor Curvo 4K\" y su precio debe ser 499.99."
+}
